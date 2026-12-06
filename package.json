@@ -1,0 +1,8 @@
+{
+  "name": "sankalp-os",
+  "version": "1.0.0",
+  "description": "5-Horizon 1-Year & 10-Year Goal Execution PWA with Telegram Alerts",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

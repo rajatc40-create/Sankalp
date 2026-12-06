@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>सankalp — 1Y & 10Y Goal Execution</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --purple: #8b5cf6;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 88px;
+    }
+    .app-wrap { max-width: 820px; margin: 0 auto; padding: 14px 14px 28px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      margin: -14px -14px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-wordmark { display: block; height: 34px; width: auto; max-width: 150px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+    .sync-pill {
+      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      white-space: nowrap;
+    }
+    .sync-pill.ok { color: var(--green); border-color: rgba(16, 185, 129, 0.35); background: var(--green-bg); }
+    .sync-pill.warn { color: var(--amber); border-color: rgba(245, 158, 11, 0.35); background: var(--amber-bg); }
+
+    .future-banner {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius); padding: 13px 15px; margin-bottom: 14px;
+    }
+    .future-banner .eyebrow { font-size: 11px; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.7px; }
+    .future-banner p { margin: 4px 0 0; font-size: 14px; font-weight: 500; color: #f8fafc; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .card-title { margin: 0; font-size: 15px; font-weight: 700; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+    .b-red   { background: var(--red-bg);   color: var(--red); }
+    .b-blue  { background: var(--blue-bg);  color: #60a5fa; }
+
+    .alert-box {
+      border-radius: var(--radius); padding: 13px 15px; margin-bottom: 14px;
+      border: 1px solid; font-size: 13.5px;
+    }
+    .alert-warn { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+    .alert-danger { background: var(--red-bg); border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
+    .alert-ok { background: var(--green-bg); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .stat-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; text-align: center;
+    }
+    .stat-box .num { font-size: 20px; font-weight: 800; }
+    .stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); border-radius: 12px; padding: 11px 14px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-green   { background: #059669; border-color: #10b981; color: #fff; }
+    .btn-amber   { background: #d97706; border-color: #f59e0b; color: #fff; }
+    .btn-red     { background: #dc2626; border-color: #ef4444; color: #fff; }
+    .btn-ghost   { background: transparent; border-color: var(--border); color: var(--muted); }
+    .btn-sm      { min-height: 34px; padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn.selected { box-shadow: 0 0 0 2px #fff inset; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%; background: #090f1d; color: var(--text);
+      border: 1px solid #26334a; border-radius: 11px;
+      padding: 10px 12px; font-size: 14px; font-family: inherit;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+
+    .streak-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+    .day-dot {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 11px;
+    }
+    .day-dot .ico { font-size: 15px; display: block; margin-top: 3px; }
+    .day-dot.full  { border-color: rgba(16, 185, 129, 0.5); background: var(--green-bg); }
+    .day-dot.micro { border-color: rgba(245, 158, 11, 0.5); background: var(--amber-bg); }
+    .day-dot.miss  { border-color: rgba(239, 68, 68, 0.5); background: var(--red-bg); }
+
+    .goal-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px; margin-bottom: 10px;
+    }
+    .goal-card.funded { border-left: 4px solid var(--green); }
+    .goal-card.parked { border-left: 4px solid #64748b; opacity: 0.85; }
+    .why-line { text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 3px; }
+
+    .progress-bar { height: 8px; background: #090f1d; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #3b82f6); border-radius: 999px; transition: width 0.25s; }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    /* Bottom Mobile Navigation */
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(10, 15, 28, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 2px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn span.ni { font-size: 18px; }
+    .nav-btn.active { color: #38bdf8; }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .switch-row:last-child { border-bottom: none; }
+    .switch-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--green); }
+    .toast {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; border: 1px solid #38bdf8; color: #fff;
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      z-index: 50; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+<div class="toast" id="toast">Saved</div>
+
+<div class="app-wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="24" height="24">
+          <path d="M 14 20 L 84 20" fill="none" stroke="#10b981" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 36 22 C 52 28, 50 46, 24 52 L 56 80" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 16 52 L 74 52 M 74 20 L 74 82" fill="none" stroke="#10b981" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="sr-only">सankalp</h1>
+        <svg class="brand-wordmark" viewBox="0 0 384 104" role="img" aria-label="सankalp">
+          <!-- Photo-styled सankalp with top shirorekha -->
+          <path d="M 12 16 L 372 16" fill="none" stroke="#10b981" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M 28 17 C 44 22, 42 40, 18 46 L 48 74" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 10 46 L 68 46 M 68 16 L 68 74" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 118 46 C 86 38, 82 74, 118 70 M 120 44 L 120 74" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 140 44 L 140 74 M 140 54 C 146 38, 174 38, 174 54 L 174 74" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 196 25 L 196 74 M 224 44 L 197 58 L 226 74" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 276 46 C 244 38, 240 74, 276 70 M 278 44 L 278 74" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 298 25 L 298 74" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 320 44 L 320 92 M 320 48 C 358 36, 358 78, 320 72" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <small id="todayLabel">Loading IST...</small>
+      </div>
+    </div>
+    <div class="sync-pill" id="syncPill">Local</div>
+  </header>
+
+  <div class="future-banner">
+    <div class="eyebrow">10-Year North Star (2027 → 2036)</div>
+    <p id="northStarPreview">Your 2036 self is counting on what you do today.</p>
+  </div>
+
+  <!-- TAB 1: TODAY EXECUTION -->
+  <section id="tab-today" class="tab-view active">
+    <div id="nmtBanner"></div>
+
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="stat-box">
+        <div class="num" id="statStreak">0</div>
+        <div class="lbl">Active Streak</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statExpensive">0</div>
+        <div class="lbl">30-Day Score</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statFunded">0/5</div>
+        <div class="lbl">Funded 2027 Goals</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" id="habitTitle">Monthly Core Habit</h2>
+          <div class="muted" id="habitGoalLink">Linked to Priority Goal</div>
+        </div>
+        <span class="badge b-blue" id="habitDayBadge">Day 1 / 30</span>
+      </div>
+
+      <div style="background:var(--surface-2); border-radius:12px; padding:12px; margin-bottom:12px;">
+        <div style="font-size:12px; color:#6ee7b7; font-weight:700;">✅ FULL VERSION (Good / Normal Day)</div>
+        <div id="habitFullDesc" style="font-size:14px; margin:3px 0 10px;">—</div>
+        <div style="font-size:12px; color:#fcd34d; font-weight:700;">⚡ MICRO VERSION (Worst-Day Insurance)</div>
+        <div id="habitMicroDesc" style="font-size:14px; margin-top:3px;">—</div>
+      </div>
+
+      <div class="grid-3">
+        <button class="btn btn-green" id="btnFull" onclick="logToday('full')">✅ Full Done</button>
+        <button class="btn btn-amber" id="btnMicro" onclick="logToday('micro')">⚡ Micro Done</button>
+        <button class="btn btn-red" id="btnMiss" onclick="logToday('miss')">❌ Missed</button>
+      </div>
+
+      <div class="mt-12">
+        <label for="todayNote">Quick Daily Note / Obstacle</label>
+        <input id="todayNote" type="text" placeholder="e.g., Tired after work, did 10-min micro version" onchange="saveTodayNote()" />
+      </div>
+
+      <div class="streak-row" id="streakStrip"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Expensive Dopamine & Reward Shield</h2>
+        <span class="badge b-amber" id="rewardStatusBadge">LOCKED</span>
+      </div>
+      <div class="muted"><strong>Earn-It Reward:</strong> <span id="rewardText">—</span></div>
+      <div class="muted mt-8"><strong>Make It Enjoyable Cue:</strong> <span id="cueText">—</span></div>
+      <div class="switch-row mt-8">
+        <span style="font-size:13px;">📵 Avoided Cheap Dopamine (Social/Scroll) Before Habit</span>
+        <input type="checkbox" id="cheapDopamineCheck" onchange="toggleDopamineShield()" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: GOALS (10-YEAR & 1-YEAR 4-LINE CARDS) -->
+  <section id="tab-goals" class="tab-view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">10-Year Moonshot Targets (2027 → 2036)</h2>
+        <span class="badge b-blue" id="visionCountBadge">0 Visions</span>
+      </div>
+      <div id="visionList"></div>
+      <details class="mt-12">
+        <summary class="btn btn-primary" style="width:100%;">+ Add 10-Year Target</summary>
+        <div class="mt-12">
+          <label>10-Year Big Vision (e.g., Financial Freedom ₹10 Cr / Scale Business)</label>
+          <input id="vTitle" type="text" placeholder="What does your 2036 life look like?" />
+          <div class="grid-2">
+            <div>
+              <label>Target Year</label>
+              <input id="vYear" type="number" value="2036" min="2028" max="2045" />
+            </div>
+            <div>
+              <label>Progress %</label>
+              <input id="vProg" type="number" value="5" min="0" max="100" />
+            </div>
+          </div>
+          <label>Year-1 (2027) Bridge Milestone</label>
+          <input id="vBridge" type="text" placeholder="First concrete milestone to achieve in 2027" />
+          <button class="btn btn-green mt-12" style="width:100%;" onclick="addVision()">Save 10-Year Target</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">1-Year (2027) "4-Line Goal Cards"</h2>
+          <div class="muted">Board Rule: Fund only Top 3–5 Priorities</div>
+        </div>
+        <span class="badge b-green" id="fundedCountBadge">0 / 5 Funded</span>
+      </div>
+      <div id="goalCardsList"></div>
+      <details class="mt-12" id="addGoalDetails">
+        <summary class="btn btn-primary" style="width:100%;">+ Create 4-Line Goal Card</summary>
+        <div class="mt-12">
+          <label>Line 1 — What I Want (2027 Target)</label>
+          <input id="gTitle" type="text" placeholder="e.g., Build consistent trading/business system" />
+          <div class="grid-2">
+            <div>
+              <label>Line 2 — Difficulty (Aim for HARD)</label>
+              <select id="gDiff" onchange="checkDiffWarning()">
+                <option value="Hard">Hard (Forces Change — Ideal)</option>
+                <option value="Easy">Easy (Too Easy)</option>
+                <option value="Impossible">Impossible (Break into Milestone)</option>
+              </select>
+            </div>
+            <div>
+              <label>Link to 10-Year Vision</label>
+              <select id="gVisionLink"></select>
+            </div>
+          </div>
+          <div id="diffNudge" class="muted mt-8" style="color:#fbbf24; display:none;"></div>
+          <label>Line 3 — My True WHY (Underlined Anchor)</label>
+          <input id="gWhy" type="text" placeholder="Freedom, family security, self-respect..." />
+          <label>Line 4 — How I Hope To Feel When Achieved</label>
+          <input id="gFeel" type="text" placeholder="Calm, proud, independent..." />
+          <div class="switch-row">
+            <span style="font-size:13px;">Fund as Top 3–5 Priority Now</span>
+            <input type="checkbox" id="gFunded" checked />
+          </div>
+          <button class="btn btn-green mt-8" style="width:100%;" onclick="addGoalCard()">Save Goal Card</button>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- TAB 3: QUARTER PREMORTEM & MONTH HABIT -->
+  <section id="tab-plan" class="tab-view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Monthly 1-Habit Sprint (30-Day Rewire)</h2>
+        <span class="badge b-blue" id="monthDecisionBadge">ACTIVE</span>
+      </div>
+      <label>This Month's Single Core Habit</label>
+      <input id="mHabitName" type="text" />
+      <label>Full Version (Best/Normal Day)</label>
+      <input id="mFullVer" type="text" />
+      <label>Worst-Day Micro Version (Pre-Defined)</label>
+      <input id="mMicroVer" type="text" />
+      <div class="grid-2">
+        <div>
+          <label>Earn-It Reward</label>
+          <input id="mReward" type="text" />
+        </div>
+        <div>
+          <label>Make-It-Enjoyable Cue</label>
+          <input id="mCue" type="text" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Linked 2027 Goal</label>
+          <select id="mGoalLink"></select>
+        </div>
+        <div>
+          <label>End-of-Month Verdict</label>
+          <select id="mVerdict">
+            <option value="Keep">Keep (Working)</option>
+            <option value="Adjust">Adjust (Tweak Cue/Micro)</option>
+            <option value="Replace">Replace (Pick New Bottleneck)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-green mt-12" style="width:100%;" onclick="saveMonthlyHabit()">Save Monthly Habit</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Quarterly Premortem ("If-Then" Shield)</h2>
+        <span class="badge b-amber" id="quarterBadge">Q1 2027</span>
+      </div>
+      <p class="muted" style="margin-top:0;">Imagine it's the final day of the quarter and you missed your goals. Name every fear and set an If-Then rule:</p>
+      <div id="premortemList"></div>
+      <div class="mt-12">
+        <div class="grid-2">
+          <div>
+            <label>Quarter</label>
+            <select id="pmQuarter">
+              <option>Q1 2027</option><option>Q2 2027</option><option>Q3 2027</option><option>Q4 2027</option>
+            </select>
+          </div>
+          <div>
+            <label>Risk Type</label>
+            <select id="pmType">
+              <option value="Behavioral">Behavioral</option>
+              <option value="Internal">Internal</option>
+              <option value="External">External</option>
+            </select>
+          </div>
+        </div>
+        <label>IF this happens (Named Fear / Failure Mode)</label>
+        <input id="pmFear" type="text" placeholder="e.g., Late nights / overtrading / travel disrupts routine" />
+        <label>THEN I will execute this rule</label>
+        <input id="pmThen" type="text" placeholder="e.g., Switch immediately to 10-min Micro Version before 8 PM" />
+        <button class="btn btn-primary mt-12" style="width:100%;" onclick="addPremortem()">+ Add If-Then Rule</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SUNDAY 15-MIN REVIEW & STATS -->
+  <section id="tab-review" class="tab-view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Sunday 15-Minute Audit</h2>
+        <span class="badge b-green" id="weeklyRateBadge">0/7 This Week</span>
+      </div>
+      <label>1. What did I commit to this week?</label>
+      <textarea id="revQ1" placeholder="Core habit + top 2027 milestone focus..."></textarea>
+      <label>2. What did I miss twice (if anything)?</label>
+      <textarea id="revQ2" placeholder="Where did the 'what the hell effect' trigger?"></textarea>
+      <label>3. What needs to change next week?</label>
+      <textarea id="revQ3" placeholder="Adjust environment, micro version, or alert timing..."></textarea>
+      <button class="btn btn-green mt-12" style="width:100%;" onclick="saveSundayReview()">Save Weekly Review</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Past Weekly Reviews</h2>
+      </div>
+      <div id="reviewHistoryList" class="muted">No reviews logged yet.</div>
+    </div>
+  </section>
+
+  <!-- TAB 5: TELEGRAM ALERTS & SETTINGS -->
+  <section id="tab-alerts" class="tab-view">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Telegram Alert Schedule (IST)</h2>
+        <span class="badge b-blue">Editable Anytime</span>
+      </div>
+      <p class="muted" style="margin-top:0;">Change times anytime from Mobile or PC — the Vercel/Cron alert engine checks your saved schedule automatically.</p>
+
+      <div class="switch-row">
+        <div>
+          <strong>Morning Brief Alert</strong>
+          <div class="muted">10Y Vision, WHY, Full/Micro target & Miss-1 check</div>
+        </div>
+        <input type="checkbox" id="alMorningOn" />
+      </div>
+      <label>Morning Time (IST)</label>
+      <input type="time" id="alMorningTime" value="07:00" />
+
+      <div class="switch-row mt-8">
+        <div>
+          <strong>Evening Check-In Alert</strong>
+          <div class="muted">Reminds you if today isn't logged yet (saves streak!)</div>
+        </div>
+        <input type="checkbox" id="alEveningOn" />
+      </div>
+      <label>Evening Time (IST)</label>
+      <input type="time" id="alEveningTime" value="21:00" />
+
+      <div class="switch-row mt-8">
+        <div>
+          <strong>Sunday 15-Min Review Alert</strong>
+          <div class="muted">Prompts the 3-question weekly audit every Sunday</div>
+        </div>
+        <input type="checkbox" id="alSundayOn" />
+      </div>
+      <label>Sunday Review Time (IST)</label>
+      <input type="time" id="alSundayTime" value="20:00" />
+
+      <div class="switch-row mt-8">
+        <div>
+          <strong>Never-Miss-Twice Extra Afternoon Nudge</strong>
+          <div class="muted">Fires ONLY if yesterday was missed & today is still unlogged</div>
+        </div>
+        <input type="checkbox" id="alNmtOn" />
+      </div>
+      <label>Afternoon NMT Rescue Time (IST)</label>
+      <input type="time" id="alNmtTime" value="14:00" />
+
+      <label>Your Vercel App URL (Clickable link in Telegram alerts)</label>
+      <input type="url" id="alAppUrl" placeholder="https://sankalp-os.vercel.app" />
+
+      <label>10-Year Future-Self North Star Quote</label>
+      <input type="text" id="alNorthStar" placeholder="2036 me is counting on what I execute today." />
+
+      <button class="btn btn-primary mt-12" style="width:100%;" onclick="saveAlertSettings()">Save Alert Schedule</button>
+
+      <div class="grid-2 mt-12">
+        <button class="btn btn-green" onclick="triggerTelegramTest('test')">📲 Send Test Alert</button>
+        <button class="btn btn-amber" onclick="triggerTelegramTest('morning')">🌅 Preview Morning Brief</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Backup & Data Sync</h2>
+      </div>
+      <div class="grid-2">
+        <button class="btn" onclick="exportBackup()">⬇️ Export JSON Backup</button>
+        <label class="btn" style="margin:0; cursor:pointer;">
+          ⬆️ Import JSON Backup
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </label>
+      </div>
+      <button class="btn btn-ghost mt-12" style="width:100%;" onclick="forceSyncNow()">🔄 Force Cloud Sync Now</button>
+    </div>
+  </section>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('today', this)"><span class="ni">⚡</span>Today</button>
+  <button class="nav-btn" onclick="switchTab('goals', this)"><span class="ni">🎯</span>1Y & 10Y</button>
+  <button class="nav-btn" onclick="switchTab('plan', this)"><span class="ni">🛡️</span>Qtr & Mo</button>
+  <button class="nav-btn" onclick="switchTab('review', this)"><span class="ni">📋</span>Review</button>
+  <button class="nav-btn" onclick="switchTab('alerts', this)"><span class="ni">🔔</span>Alerts</button>
+</nav>
+
+<script>
+const STORAGE_KEY = "horizon_os_state_v1";
+
+function getISTDateStr(offsetDays = 0) {
+  const d = new Date(Date.now() + offsetDays * 86400000);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(d);
+}
+
+function getDefaultState() {
+  return {
+    northStarQuote: "We overestimate what we can do in 1 year, and underestimate what we can do in 10. Your 2036 self is counting on today.",
+    visions: [
+      { id: "v1", title: "Financial Independence & Consistent Systematic Trading/Business", targetYear: 2036, progress: 10, bridge2027: "Execute strict risk-managed trading + daily process for 12 straight months" }
+    ],
+    goals: [
+      { id: "g1", title: "Execute my trading/business playbook with zero emotional discipline breaks", difficulty: "Hard", why: "True freedom and peace of mind for myself and my family", feeling: "Calm, proud, and in complete control", funded: true, progress: 15, visionId: "v1" },
+      { id: "g2", title: "Build peak physical energy & 7.5h sleep discipline", difficulty: "Hard", why: "Sharp focus under pressure requires a healthy body", feeling: "Energetic, clear-headed, unstoppable", funded: true, progress: 20, visionId: "v1" }
+    ],
+    monthlyHabit: {
+      name: "Daily Deep Execution + Pre-Market / Review Ritual",
+      fullVersion: "60 mins focused execution + journal log before 10:00 PM",
+      microVersion: "10 mins focused review + write 1 key lesson (Worst-Day Insurance)",
+      reward: "Guilt-free favorite treat / evening show after logging",
+      cue: "Favorite instrumental playlist + phone on Do Not Disturb",
+      goalId: "g1",
+      verdict: "Keep",
+      startDate: getISTDateStr(0)
+    },
+    premortems: [
+      { id: "pm1", quarter: "Q1 2027", type: "Behavioral", fear: "Late nights or stressful day causes me to skip my routine twice", thenAction: "Immediately switch to the 10-min Micro Version before 8:30 PM to never miss twice" }
+    ],
+    dailyLogs: {},
+    reviews: [],
+    alerts: {
+      morningOn: true,
+      morningTime: "07:00",
+      eveningOn: true,
+      eveningTime: "21:00",
+      sundayOn: true,
+      sundayTime: "20:00",
+      nmtOn: true,
+      nmtTime: "14:00",
+      appUrl: window.location.origin
+    },
+    lastSent: {}
+  };
+}
+
+let state = getDefaultState();
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => { t.style.display = "none"; }, 2200);
+}
+
+function setSyncStatus(text, cls) {
+  const el = document.getElementById("syncPill");
+  el.textContent = text;
+  el.className = "sync-pill " + (cls || "");
+}
+
+async function loadState() {
+  try {
+    const cached = localStorage.getItem(STORAGE_KEY);
+    if (cached) state = { ...getDefaultState(), ...JSON.parse(cached) };
+  } catch (e) {}
+  renderAll();
+
+  try {
+    const res = await fetch("/api/state", { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.state) {
+        state = { ...getDefaultState(), ...data.state };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        setSyncStatus(data.backend === "cloud" ? "☁️ Cloud Synced" : "🖥️ Server Synced", "ok");
+        renderAll();
+      }
+    }
+  } catch (e) {
+    setSyncStatus("💾 Local Cache", "warn");
+  }
+}
+
+let saveTimer = null;
+async function persistState(immediate = false) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const doPost = async () => {
+    try {
+      setSyncStatus("Syncing...", "");
+      const res = await fetch("/api/state", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ state })
+      });
+      if (res.ok) {
+        const d = await res.json();
+        setSyncStatus(d.backend === "cloud" ? "☁️ Cloud Synced" : "🖥️ Server Synced", "ok");
+      } else {
+        setSyncStatus("💾 Local Only", "warn");
+      }
+    } catch (e) {
+      setSyncStatus("💾 Local Only", "warn");
+    }
+  };
+  if (immediate) return doPost();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(doPost, 400);
+}
+
+function forceSyncNow() {
+  persistState(true).then(() => showToast("Synced!"));
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+
+function calcStreak() {
+  let streak = 0;
+  const today = getISTDateStr(0);
+  const startOffset = state.dailyLogs[today] && (state.dailyLogs[today].status === "full" || state.dailyLogs[today].status === "micro") ? 0 : -1;
+  for (let i = startOffset; i > -365; i--) {
+    const d = getISTDateStr(i);
+    const log = state.dailyLogs[d];
+    if (log && (log.status === "full" || log.status === "micro")) {
+      streak++;
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+function logToday(status) {
+  const today = getISTDateStr(0);
+  const cur = state.dailyLogs[today] || {};
+  state.dailyLogs[today] = {
+    ...cur,
+    status,
+    note: document.getElementById("todayNote").value.trim(),
+    updatedAt: new Date().toISOString()
+  };
+  persistState(true);
+  renderToday();
+  showToast(status === "full" ? "🔥 Full Version Logged!" : status === "micro" ? "⚡ Micro Version Saved — Streak Protected!" : "Logged. Remember: Never Miss Twice!");
+}
+
+function saveTodayNote() {
+  const today = getISTDateStr(0);
+  const cur = state.dailyLogs[today] || { status: "pending" };
+  cur.note = document.getElementById("todayNote").value.trim();
+  state.dailyLogs[today] = cur;
+  persistState();
+  showToast("Note saved");
+}
+
+function toggleDopamineShield() {
+  const today = getISTDateStr(0);
+  const cur = state.dailyLogs[today] || { status: "pending" };
+  cur.shield = document.getElementById("cheapDopamineCheck").checked;
+  state.dailyLogs[today] = cur;
+  persistState();
+}
+
+function checkDiffWarning() {
+  const val = document.getElementById("gDiff").value;
+  const el = document.getElementById("diffNudge");
+  if (val === "Easy") {
+    el.style.display = "block";
+    el.textContent = "⚠️ Video Rule: Easy goals cause boredom. Stretch it until it forces real change (Hard)!";
+  } else if (val === "Impossible") {
+    el.style.display = "block";
+    el.textContent = "⚠️ Video Rule: Impossible goals fail in 1 year. Move big vision to 10-Year & enter Year-1 milestone!";
+  } else {
+    el.style.display = "none";
+  }
+}
+
+function addVision() {
+  const title = document.getElementById("vTitle").value.trim();
+  if (!title) return showToast("Enter 10-Year vision title");
+  state.visions.push({
+    id: "v_" + Date.now(),
+    title,
+    targetYear: Number(document.getElementById("vYear").value) || 2036,
+    progress: Number(document.getElementById("vProg").value) || 0,
+    bridge2027: document.getElementById("vBridge").value.trim()
+  });
+  document.getElementById("vTitle").value = "";
+  document.getElementById("vBridge").value = "";
+  persistState(true);
+  renderGoals();
+  showToast("10-Year Vision Added");
+}
+
+function updateVisionProgress(id, val) {
+  const v = state.visions.find(x => x.id === id);
+  if (v) { v.progress = Number(val); persistState(); renderGoals(); }
+}
+
+function deleteVision(id) {
+  state.visions = state.visions.filter(x => x.id !== id);
+  persistState(true);
+  renderGoals();
+}
+
+function addGoalCard() {
+  const title = document.getElementById("gTitle").value.trim();
+  const why = document.getElementById("gWhy").value.trim();
+  const feel = document.getElementById("gFeel").value.trim();
+  const funded = document.getElementById("gFunded").checked;
+  if (!title || !why) return showToast("Fill Line 1 (Goal) and Line 3 (WHY)");
+  const fundedCount = state.goals.filter(g => g.funded).length;
+  if (funded && fundedCount >= 5) {
+    return showToast("Max 5 Funded Goals! Uncheck Funded or park another goal.");
+  }
+  state.goals.push({
+    id: "g_" + Date.now(),
+    title,
+    difficulty: document.getElementById("gDiff").value,
+    why,
+    feeling: feel || "Focused & proud",
+    funded,
+    progress: 0,
+    visionId: document.getElementById("gVisionLink").value
+  });
+  document.getElementById("gTitle").value = "";
+  document.getElementById("gWhy").value = "";
+  document.getElementById("gFeel").value = "";
+  document.getElementById("addGoalDetails").open = false;
+  persistState(true);
+  renderGoals();
+  renderToday();
+  showToast("4-Line Goal Card Saved");
+}
+
+function toggleFundGoal(id) {
+  const g = state.goals.find(x => x.id === id);
+  if (!g) return;
+  if (!g.funded && state.goals.filter(x => x.funded).length >= 5) {
+    return showToast("Board Rule: Max 5 Funded Priorities allowed!");
+  }
+  g.funded = !g.funded;
+  persistState(true);
+  renderGoals();
+  renderToday();
+}
+
+function updateGoalProgress(id, val) {
+  const g = state.goals.find(x => x.id === id);
+  if (g) { g.progress = Number(val); persistState(); renderGoals(); }
+}
+
+function deleteGoal(id) {
+  state.goals = state.goals.filter(x => x.id !== id);
+  persistState(true);
+  renderGoals();
+  renderToday();
+}
+
+function saveMonthlyHabit() {
+  state.monthlyHabit = {
+    ...state.monthlyHabit,
+    name: document.getElementById("mHabitName").value.trim() || "Daily Core Habit",
+    fullVersion: document.getElementById("mFullVer").value.trim(),
+    microVersion: document.getElementById("mMicroVer").value.trim(),
+    reward: document.getElementById("mReward").value.trim(),
+    cue: document.getElementById("mCue").value.trim(),
+    goalId: document.getElementById("mGoalLink").value,
+    verdict: document.getElementById("mVerdict").value
+  };
+  persistState(true);
+  renderToday();
+  renderPlan();
+  showToast("Monthly 1-Habit Sprint Updated!");
+}
+
+function addPremortem() {
+  const fear = document.getElementById("pmFear").value.trim();
+  const thenAction = document.getElementById("pmThen").value.trim();
+  if (!fear || !thenAction) return showToast("Fill both IF fear and THEN action");
+  state.premortems.push({
+    id: "pm_" + Date.now(),
+    quarter: document.getElementById("pmQuarter").value,
+    type: document.getElementById("pmType").value,
+    fear,
+    thenAction
+  });
+  document.getElementById("pmFear").value = "";
+  document.getElementById("pmThen").value = "";
+  persistState(true);
+  renderPlan();
+  showToast("If-Then Shield Added");
+}
+
+function deletePremortem(id) {
+  state.premortems = state.premortems.filter(x => x.id !== id);
+  persistState(true);
+  renderPlan();
+}
+
+function saveSundayReview() {
+  const q1 = document.getElementById("revQ1").value.trim();
+  const q2 = document.getElementById("revQ2").value.trim();
+  const q3 = document.getElementById("revQ3").value.trim();
+  if (!q1 && !q2 && !q3) return showToast("Write your 3-question answers first");
+  state.reviews.unshift({
+    date: getISTDateStr(0),
+    q1, q2, q3
+  });
+  document.getElementById("revQ1").value = "";
+  document.getElementById("revQ2").value = "";
+  document.getElementById("revQ3").value = "";
+  persistState(true);
+  renderReview();
+  showToast("Sunday 15-Min Review Saved!");
+}
+
+function saveAlertSettings() {
+  state.northStarQuote = document.getElementById("alNorthStar").value.trim() || state.northStarQuote;
+  state.alerts = {
+    morningOn: document.getElementById("alMorningOn").checked,
+    morningTime: document.getElementById("alMorningTime").value || "07:00",
+    eveningOn: document.getElementById("alEveningOn").checked,
+    eveningTime: document.getElementById("alEveningTime").value || "21:00",
+    sundayOn: document.getElementById("alSundayOn").checked,
+    sundayTime: document.getElementById("alSundayTime").value || "20:00",
+    nmtOn: document.getElementById("alNmtOn").checked,
+    nmtTime: document.getElementById("alNmtTime").value || "14:00",
+    appUrl: document.getElementById("alAppUrl").value.trim() || window.location.origin
+  };
+  persistState(true);
+  renderHeader();
+  showToast("Alert Schedule Saved!");
+}
+
+async function triggerTelegramTest(mode) {
+  try {
+    await persistState(true);
+    const res = await fetch("/api/test-telegram", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      showToast("✅ Sent to Telegram!");
+    } else {
+      showToast("⚠️ " + (data.error || "Check TELEGRAM_BOT_TOKEN & CHAT_ID"));
+    }
+  } catch (e) {
+    showToast("❌ Telegram endpoint unreachable");
+  }
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `sankalp_os_backup_${getISTDateStr(0)}.json`;
+  a.click();
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      state = { ...getDefaultState(), ...parsed };
+      persistState(true);
+      renderAll();
+      showToast("Backup Imported!");
+    } catch (e) { showToast("Invalid JSON file"); }
+  };
+  r.readAsText(file);
+}
+
+function renderHeader() {
+  const d = new Date();
+  document.getElementById("todayLabel").textContent =
+    new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(d) + " (IST)";
+  document.getElementById("northStarPreview").textContent = state.northStarQuote;
+}
+
+function renderToday() {
+  const today = getISTDateStr(0);
+  const yest = getISTDateStr(-1);
+  const twoAgo = getISTDateStr(-2);
+  const tLog = state.dailyLogs[today] || {};
+  const yLog = state.dailyLogs[yest];
+  const twoLog = state.dailyLogs[twoAgo];
+
+  // Never Miss Twice Banner
+  const nmtEl = document.getElementById("nmtBanner");
+  const tDone = tLog.status === "full" || tLog.status === "micro";
+  const yMissed = !yLog || yLog.status === "miss" || yLog.status === "pending";
+  const twoMissed = !twoLog || twoLog.status === "miss" || twoLog.status === "pending";
+  const anyPrevLogs = Object.keys(state.dailyLogs).some(k => k < today);
+
+  if (tDone) {
+    nmtEl.innerHTML = `<div class="alert-box alert-ok"><strong>✅ Today Locked In!</strong> You protected your expensive dopamine today.</div>`;
+  } else if (anyPrevLogs && yMissed && twoMissed) {
+    nmtEl.innerHTML = `<div class="alert-box alert-danger"><strong>🚨 HABIT EMERGENCY (Missed 2 Days):</strong> Don't fall into the "what the hell effect". Tap <strong>⚡ Micro Done</strong> right now and restart!</div>`;
+  } else if (anyPrevLogs && yMissed) {
+    nmtEl.innerHTML = `<div class="alert-box alert-warn"><strong>⚠️ NEVER MISS TWICE:</strong> Yesterday was missed. A habit dies the day AFTER you miss—do your 10-min Micro Version today!</div>`;
+  } else {
+    nmtEl.innerHTML = "";
+  }
+
+  // Stats
+  document.getElementById("statStreak").textContent = calcStreak() + "d";
+  let last30Done = 0;
+  for (let i = 0; i > -30; i--) {
+    const l = state.dailyLogs[getISTDateStr(i)];
+    if (l && (l.status === "full" || l.status === "micro")) last30Done++;
+  }
+  document.getElementById("statExpensive").textContent = last30Done + "/30";
+  document.getElementById("statFunded").textContent = state.goals.filter(g => g.funded).length + "/5";
+
+  // Habit Card
+  const mh = state.monthlyHabit;
+  document.getElementById("habitTitle").textContent = mh.name;
+  const linkedG = state.goals.find(g => g.id === mh.goalId);
+  document.getElementById("habitGoalLink").textContent = linkedG ? ("Goal: " + linkedG.title) : "30-Day Habit Sprint";
+  document.getElementById("habitFullDesc").textContent = mh.fullVersion;
+  document.getElementById("habitMicroDesc").textContent = mh.microVersion;
+
+  const startMs = new Date(mh.startDate || today).getTime();
+  const dayNum = Math.max(1, Math.floor((new Date(today).getTime() - startMs) / 86400000) + 1);
+  document.getElementById("habitDayBadge").textContent = `Day ${dayNum} / 30`;
+
+  ["btnFull", "btnMicro", "btnMiss"].forEach(id => document.getElementById(id).classList.remove("selected"));
+  if (tLog.status === "full") document.getElementById("btnFull").classList.add("selected");
+  if (tLog.status === "micro") document.getElementById("btnMicro").classList.add("selected");
+  if (tLog.status === "miss") document.getElementById("btnMiss").classList.add("selected");
+
+  document.getElementById("todayNote").value = tLog.note || "";
+  document.getElementById("cheapDopamineCheck").checked = !!tLog.shield;
+
+  document.getElementById("rewardText").textContent = mh.reward || "—";
+  document.getElementById("cueText").textContent = mh.cue || "—";
+  const rBadge = document.getElementById("rewardStatusBadge");
+  if (tDone) { rBadge.textContent = "EARNED 🎉"; rBadge.className = "badge b-green"; }
+  else { rBadge.textContent = "EARN IT FIRST"; rBadge.className = "badge b-amber"; }
+
+  // 7-day strip
+  const strip = document.getElementById("streakStrip");
+  strip.innerHTML = "";
+  for (let i = -6; i <= 0; i++) {
+    const ds = getISTDateStr(i);
+    const l = state.dailyLogs[ds];
+    const lbl = i === 0 ? "Today" : ds.slice(5);
+    const cls = l ? (l.status === "full" ? "full" : l.status === "micro" ? "micro" : l.status === "miss" ? "miss" : "") : "";
+    const ico = l ? (l.status === "full" ? "✅" : l.status === "micro" ? "⚡" : l.status === "miss" ? "❌" : "·") : "·";
+    strip.innerHTML += `<div class="day-dot ${cls}"><div>${lbl}</div><span class="ico">${ico}</span></div>`;
+  }
+}
+
+function renderGoals() {
+  document.getElementById("visionCountBadge").textContent = state.visions.length + " Visions";
+  const vList = document.getElementById("visionList");
+  vList.innerHTML = state.visions.map(v => `
+    <div class="goal-card">
+      <div class="row-between">
+        <strong>${esc(v.title)}</strong>
+        <span class="badge b-blue">${v.targetYear} · ${v.progress}%</span>
+      </div>
+      ${v.bridge2027 ? `<div class="muted mt-8">2027 Bridge: ${esc(v.bridge2027)}</div>` : ""}
+      <div class="progress-bar"><div class="progress-fill" style="width:${v.progress}%"></div></div>
+      <div class="row-between">
+        <input type="range" min="0" max="100" value="${v.progress}" style="width:70%; padding:0;" oninput="updateVisionProgress('${v.id}', this.value)" />
+        <button class="btn btn-sm btn-ghost" onclick="deleteVision('${v.id}')">Delete</button>
+      </div>
+    </div>
+  `).join("") || `<div class="muted">Add your 10-Year Moonshot target below.</div>`;
+
+  const vSel = document.getElementById("gVisionLink");
+  vSel.innerHTML = `<option value="">None</option>` + state.visions.map(v => `<option value="${v.id}">${esc(v.title.slice(0, 42))}</option>`).join("");
+
+  const fundedCount = state.goals.filter(g => g.funded).length;
+  document.getElementById("fundedCountBadge").textContent = `${fundedCount} / 5 Funded`;
+
+  const gList = document.getElementById("goalCardsList");
+  const sorted = [...state.goals].sort((a, b) => Number(b.funded) - Number(a.funded));
+  gList.innerHTML = sorted.map(g => {
+    const v = state.visions.find(x => x.id === g.visionId);
+    const diffBadge = g.difficulty === "Hard" ? "b-green" : "b-amber";
+    return `
+      <div class="goal-card ${g.funded ? "funded" : "parked"}">
+        <div class="row-between">
+          <strong>${esc(g.title)}</strong>
+          <span class="badge ${diffBadge}">${esc(g.difficulty)}</span>
+        </div>
+        <div class="muted mt-8">WHY: <span class="why-line" style="color:#f8fafc;">${esc(g.why)}</span></div>
+        <div class="muted">FEELING: ${esc(g.feeling)}${v ? ` · 10Y: ${esc(v.title.slice(0,24))}...` : ""}</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${g.progress}%"></div></div>
+        <div class="row-between">
+          <input type="range" min="0" max="100" value="${g.progress}" style="width:48%; padding:0;" oninput="updateGoalProgress('${g.id}', this.value)" />
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm ${g.funded ? "btn-green" : "btn-ghost"}" onclick="toggleFundGoal('${g.id}')">${g.funded ? "Funded ✓" : "Park / Fund"}</button>
+            <button class="btn btn-sm btn-ghost" onclick="deleteGoal('${g.id}')">✕</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderPlan() {
+  const mh = state.monthlyHabit;
+  document.getElementById("mHabitName").value = mh.name || "";
+  document.getElementById("mFullVer").value = mh.fullVersion || "";
+  document.getElementById("mMicroVer").value = mh.microVersion || "";
+  document.getElementById("mReward").value = mh.reward || "";
+  document.getElementById("mCue").value = mh.cue || "";
+  document.getElementById("mVerdict").value = mh.verdict || "Keep";
+  document.getElementById("monthDecisionBadge").textContent = (mh.verdict || "Keep").toUpperCase();
+
+  const mSel = document.getElementById("mGoalLink");
+  mSel.innerHTML = `<option value="">None</option>` + state.goals.map(g => `<option value="${g.id}" ${g.id === mh.goalId ? "selected" : ""}>${esc(g.title.slice(0, 45))}</option>`).join("");
+
+  const pmEl = document.getElementById("premortemList");
+  pmEl.innerHTML = state.premortems.map(p => `
+    <div class="goal-card">
+      <div class="row-between">
+        <span class="badge b-amber">${esc(p.quarter)} · ${esc(p.type)}</span>
+        <button class="btn btn-sm btn-ghost" onclick="deletePremortem('${p.id}')">✕</button>
+      </div>
+      <div class="mt-8" style="font-size:13.5px;"><strong>IF:</strong> ${esc(p.fear)}</div>
+      <div style="font-size:13.5px; color:#6ee7b7; margin-top:4px;"><strong>THEN:</strong> ${esc(p.thenAction)}</div>
+    </div>
+  `).join("") || `<div class="muted">No premortem rules yet.</div>`;
+}
+
+function renderReview() {
+  let wkDone = 0;
+  for (let i = 0; i > -7; i--) {
+    const l = state.dailyLogs[getISTDateStr(i)];
+    if (l && (l.status === "full" || l.status === "micro")) wkDone++;
+  }
+  document.getElementById("weeklyRateBadge").textContent = `${wkDone}/7 This Week`;
+
+  const h = document.getElementById("reviewHistoryList");
+  h.innerHTML = state.reviews.slice(0, 10).map(r => `
+    <div class="goal-card">
+      <span class="badge b-blue">${esc(r.date)}</span>
+      <div class="mt-8" style="font-size:13px;"><strong>Committed:</strong> ${esc(r.q1)}</div>
+      <div style="font-size:13px;"><strong>Missed Twice:</strong> ${esc(r.q2 || "None")}</div>
+      <div style="font-size:13px; color:#fde68a;"><strong>Change:</strong> ${esc(r.q3)}</div>
+    </div>
+  `).join("") || "No weekly reviews logged yet.";
+}
+
+function renderAlerts() {
+  const a = state.alerts || {};
+  document.getElementById("alMorningOn").checked = a.morningOn !== false;
+  document.getElementById("alMorningTime").value = a.morningTime || "07:00";
+  document.getElementById("alEveningOn").checked = a.eveningOn !== false;
+  document.getElementById("alEveningTime").value = a.eveningTime || "21:00";
+  document.getElementById("alSundayOn").checked = a.sundayOn !== false;
+  document.getElementById("alSundayTime").value = a.sundayTime || "20:00";
+  document.getElementById("alNmtOn").checked = a.nmtOn !== false;
+  document.getElementById("alNmtTime").value = a.nmtTime || "14:00";
+  document.getElementById("alAppUrl").value = a.appUrl || window.location.origin;
+  document.getElementById("alNorthStar").value = state.northStarQuote || "";
+}
+
+function renderAll() {
+  renderHeader();
+  renderToday();
+  renderGoals();
+  renderPlan();
+  renderReview();
+  renderAlerts();
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+loadState();
+</script>
+</body>
+</html>
